@@ -70,10 +70,6 @@ const AboutSection = () => (
           Alongside school, I worked as a smart contract engineer for a handful
           of crypto startups (listed below).
         </p>
-        <p>
-          In my free time, I handle everything technical at <b>College.XYZ</b>
-          {" "}— building the platform for students entering web3 space.
-        </p>
         <p className="dim">
           Outside the terminal: I love to play FPS games, collecting watches,
           and occasionally writing about random stuff.

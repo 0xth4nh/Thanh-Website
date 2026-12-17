@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import styled from "styled-components";
+import { WRITING_ENABLED } from "../data/blogData";
 
 const NavWrap = styled.nav`
   display: grid;
@@ -67,7 +68,9 @@ const Meta = styled.div`
   @media (max-width: 860px) { display: none; }
 `;
 
-const NAV_IDS = ["about", "work", "writing", "contact"];
+const NAV_IDS = WRITING_ENABLED
+  ? ["about", "work", "writing", "contact"]
+  : ["about", "work", "contact"];
 
 const useScrollSpy = () => {
   const [active, setActive] = useState("about");
