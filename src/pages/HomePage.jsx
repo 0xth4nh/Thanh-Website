@@ -7,6 +7,7 @@ import AboutSection from "../components/About/AboutSection";
 import ExperienceSection from "../components/Experience/ExperienceSection";
 import ContactSection from "../components/Contact/ContactSection";
 import FooterSection from "../components/Footer/FooterSection";
+import { WRITING_ENABLED } from "../data/blogData";
 
 const Shell = styled.div`
   position: relative;
@@ -24,7 +25,7 @@ function HomePage() {
         <ProfileSection />
         <AboutSection />
         <ExperienceSection />
-        <ContactSection />
+        {WRITING_ENABLED && <ContactSection />}
         <FooterSection />
       </Shell>
     </>

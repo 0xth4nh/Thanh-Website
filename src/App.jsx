@@ -1,10 +1,11 @@
 // src/App.jsx
 import React from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import GlobalStyle from "./styles/GlobalStyle";
 import HomePage from "./pages/HomePage";
 import BlogPage from "./pages/BlogPage";
 import BlogPostPage from "./pages/BlogPostPage";
+import { WRITING_ENABLED } from "./data/blogData";
 
 function App() {
   return (
@@ -12,8 +13,9 @@ function App() {
       <GlobalStyle />
       <Routes>
         <Route path="/" element={<HomePage />} />
-        <Route path="/blog" element={<BlogPage />} />
-        <Route path="/blog/:id" element={<BlogPostPage />} />
+        {WRITING_ENABLED && <Route path="/blog" element={<BlogPage />} />}
+        {WRITING_ENABLED && <Route path="/blog/:id" element={<BlogPostPage />} />}
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
   );

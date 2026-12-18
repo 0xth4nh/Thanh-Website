@@ -1,3 +1,7 @@
+// Archived: the Writing section, nav link and /blog pages are hidden while
+// this is false. Flip to true once there are new posts to show.
+export const WRITING_ENABLED = false;
+
 // Blog post summaries for the listing page
 export const blogPosts = [
   {

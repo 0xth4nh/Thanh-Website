@@ -81,10 +81,9 @@ const experiences = [
     company: "College.xyz",
     url: "https://college.xyz/",
     role: "Technical Lead",
-    date: "2025",
+    date: "2025 – 2026",
     location: "Remote",
-    desc: "Handling everything technical in my free time — keeping the platform running and shipping new features for students entering web3.",
-    now: true,
+    desc: "Led everything technical — kept the platform running and shipped new features for students entering web3.",
   },
   {
     company: "Base",
