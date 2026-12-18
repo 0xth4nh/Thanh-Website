@@ -107,7 +107,7 @@ const ProfileSection = () => {
   const typed = useTypingHeadline();
   return (
     <Hero id="hero">
-      <Eyebrow><span className="live" />SWE · COINBASE / BASE · ATL→CHI</Eyebrow>
+      <Eyebrow><span className="live" />SWE · COINBASE / BASE</Eyebrow>
       <Headline>
         {typed}<span className="cursor" />
       </Headline>

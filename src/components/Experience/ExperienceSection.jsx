@@ -74,7 +74,6 @@ const experiences = [
     url: "https://www.base.org/",
     role: "SWE, Smart Contract Engineer",
     date: "2026",
-    location: "Chicago",
     desc: "Joining full-time to keep building smart contracts on Base — continuing the work I started last summer.",
     now: true,
   },
@@ -83,7 +82,6 @@ const experiences = [
     url: "https://college.xyz/",
     role: "Technical Lead",
     date: "2025 – 2026",
-    location: "Remote",
     desc: "Led everything technical — kept the platform running and shipped new features for students entering web3.",
   },
   {
@@ -91,7 +89,6 @@ const experiences = [
     url: "https://www.base.org/",
     role: "Software Engineer Intern · Protocol",
     date: "2025 · SUMMER",
-    location: "Remote",
     desc: "I built a smart contract verification tool the Base Foundation uses to validate contracts before they ship, and worked on the early Base-side pieces of the Base ↔ Solana bridge — including the ISM verification flow.",
   },
   {
@@ -99,7 +96,6 @@ const experiences = [
     url: "https://infinifi.xyz/",
     role: "Blockchain Developer Intern",
     date: "2025 · SPRING",
-    location: "Remote",
     desc: "I designed an internal yield calculator the BD team uses daily to optimize user deposits and lock duration, and helped design + ship the protocol's smart contracts from scratch — through Spearbit, Cantina, and Certora audit rounds.",
   },
   {
@@ -107,7 +103,6 @@ const experiences = [
     url: "https://www.cambrian.org/",
     role: "Blockchain Developer Intern",
     date: "2024 · FALL",
-    location: "Remote",
     desc: "I built a working demo of Cambrian's new data indexor — feeding volatility data into a Uniswap V4 hook for a dynamic-fee AMM.",
   },
   {
@@ -115,7 +110,6 @@ const experiences = [
     url: "https://semiotic.ai/",
     role: "Blockchain Developer Intern",
     date: "2024 · FALL",
-    location: "Remote",
     desc: "I designed and implemented Optimistically Verifiable Commitments (OVC) in Solidity for The Graph — enabling automated dispute resolution through on-chain refereed and bisection games.",
   },
   {
@@ -123,7 +117,6 @@ const experiences = [
     url: "https://revestlabs.com/",
     role: "Blockchain Developer Intern",
     date: "2024 · SUMMER",
-    location: "Atlanta, GA",
     desc: "I shipped a liquid wrapper on Frax Finance's veFXS and veFPIS (Financial NFTs on Fraxtal) so users can borrow, lend, or exit early on their locked positions — and built DeFi treasury-bill integrations that brought ~$2M in TVL.",
   },
   {
@@ -131,7 +124,6 @@ const experiences = [
     url: "https://revestlabs.com/",
     role: "Blockchain Developer Intern",
     date: "2023 · SUMMER",
-    location: "Atlanta, GA",
     desc: "My first crypto internship — I learned smart contracts here. Designed a new staking system based on Curve's Vested Escrow that factors in user loyalty (not just lock time), and architected a full on-chain metadata manager for Financial NFTs.",
   },
 ];
@@ -152,8 +144,6 @@ const ExperienceSection = () => (
               <a href={exp.url} target="_blank" rel="noopener noreferrer">
                 {exp.company}
               </a>
-              {" · "}
-              {exp.location}
             </div>
             <p>{exp.desc}</p>
           </div>

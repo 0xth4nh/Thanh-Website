@@ -79,8 +79,7 @@ const AboutSection = () => (
         <div className="row"><div className="k">ROLE</div><div className="v">Software Engineer</div></div>
         <div className="row"><div className="k">COMPANY</div><div className="v">Coinbase · Base</div></div>
         <div className="row"><div className="k">EDUCATION</div><div className="v">Georgia Institute of Technology</div></div>
-        <div className="row"><div className="k">FOCUS</div><div className="v">Smart contracts · EVM · L2</div></div>
-        <div className="row"><div className="k">BASED</div><div className="v">Atlanta → Chicago</div></div>
+        <div className="row"><div className="k">FOCUS</div><div className="v">Distributed systems · Decentralization · DeFi</div></div>
       </Meta>
     </Body>
   </Block>
