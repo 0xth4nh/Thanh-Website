@@ -7,16 +7,14 @@ const Foot = styled.footer`
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 32px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--ink-dim);
 
   .col b {
     display: block;
     color: var(--ink-dimmer);
-    font-weight: 400;
-    letter-spacing: .16em;
-    text-transform: uppercase;
-    font-size: 10.5px;
+    font-weight: 600;
+    font-size: 13px;
     margin-bottom: 14px;
   }
   .col a {
@@ -58,7 +56,7 @@ const Foot = styled.footer`
 const FooterSection = () => (
   <Foot id="contact">
     <div className="col">
-      <b>ELSEWHERE</b>
+      <b>Elsewhere</b>
       <a href="mailto:me@thanh.sh">me@thanh.sh</a>
       <a href="https://x.com/0xthanh" target="_blank" rel="noopener noreferrer">twitter</a>
       <a href="https://github.com/0xth4nh" target="_blank" rel="noopener noreferrer">github</a>

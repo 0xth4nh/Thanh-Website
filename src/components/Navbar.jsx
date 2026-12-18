@@ -8,7 +8,7 @@ const NavWrap = styled.nav`
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   padding: 18px 64px;
-  font-size: 12px;
+  font-size: 14px;
   position: sticky;
   top: 0;
   z-index: 19;
@@ -54,7 +54,7 @@ const Links = styled.div`
 const Meta = styled.div`
   justify-self: end;
   color: var(--ink-dim);
-  font-size: 11px;
+  font-size: 13px;
   display: flex;
   align-items: center;
   gap: 10px;

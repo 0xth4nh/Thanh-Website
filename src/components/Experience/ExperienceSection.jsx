@@ -17,9 +17,9 @@ const Job = styled.a`
   &:hover .arr { transform: translateX(4px); color: var(--accent); }
 
   .when {
-    font-size: 11px;
+    font-size: 13px;
     color: var(--ink-dim);
-    letter-spacing: .04em;
+    font-variant-numeric: tabular-nums;
   }
   .core h3 {
     font-family: var(--sans);
@@ -37,8 +37,7 @@ const Job = styled.a`
     display: inline-block;
     margin-left: 10px;
     vertical-align: 3px;
-    font-family: var(--mono);
-    font-weight: 500;
+    font-weight: 600;
     padding: 3px 8px;
     font-size: 9.5px;
     border-radius: 6px;
@@ -79,37 +78,37 @@ const experiences = [
     company: "Base",
     url: "https://www.base.org/",
     role: "Software Engineer Intern · Protocol",
-    date: "2025 · SUMMER",
+    date: "2025 · Summer",
   },
   {
     company: "Infinifi",
     url: "https://infinifi.xyz/",
     role: "Blockchain Developer Intern",
-    date: "2025 · SPRING",
+    date: "2025 · Spring",
   },
   {
     company: "Cambrian Network",
     url: "https://www.cambrian.org/",
     role: "Blockchain Developer Intern",
-    date: "2024 · FALL",
+    date: "2024 · Fall",
   },
   {
     company: "Semiotic Labs",
     url: "https://semiotic.ai/",
     role: "Blockchain Developer Intern",
-    date: "2024 · FALL",
+    date: "2024 · Fall",
   },
   {
     company: "Revest Finance",
     url: "https://revestlabs.com/",
     role: "Blockchain Developer Intern",
-    date: "2024 · SUMMER",
+    date: "2024 · Summer",
   },
   {
     company: "Revest Finance",
     url: "https://revestlabs.com/",
     role: "Blockchain Developer Intern",
-    date: "2023 · SUMMER",
+    date: "2023 · Summer",
   },
 ];
 
