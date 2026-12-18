@@ -2,69 +2,62 @@ import React from "react";
 import styled from "styled-components";
 import { Block, SectionTitle } from "../common/CommonStyles";
 
-const Job = styled.article`
+const Job = styled.a`
   display: grid;
-  grid-template-columns: 180px 1fr;
-  gap: 32px;
-  align-items: start;
-  padding: 30px 32px;
+  grid-template-columns: 160px 1fr 24px;
+  gap: 24px;
+  align-items: center;
+  padding: 22px 32px;
   border-bottom: 1px solid var(--line);
+  color: var(--ink);
   transition: background .2s;
 
   &:last-child { border-bottom: 0; }
   &:hover { background: var(--bg-1); }
+  &:hover .arr { transform: translateX(4px); color: var(--accent); }
 
   .when {
     font-size: 11px;
     color: var(--ink-dim);
     letter-spacing: .04em;
-    padding-top: 4px;
   }
-  .when .now {
+  .core h3 {
+    font-family: var(--sans);
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -.01em;
+    margin: 0 0 2px;
+  }
+  .core .role {
+    font-family: var(--sans);
+    font-size: 14px;
+    color: var(--ink-dim);
+  }
+  .now {
     display: inline-block;
-    margin-left: 6px;
-    padding: 1px 6px;
+    margin-left: 10px;
+    vertical-align: 3px;
+    font-family: var(--mono);
+    font-weight: 500;
+    padding: 3px 8px;
     font-size: 9.5px;
     border-radius: 6px;
     background: var(--accent);
     color: #fff;
     letter-spacing: .1em;
   }
-
-  .core h3 {
-    font-family: var(--sans);
-    font-size: 20px;
-    margin: 0 0 4px;
-    font-weight: 500;
-    letter-spacing: -.01em;
-    color: var(--ink);
-  }
-  .core .co {
-    font-family: var(--sans);
-    font-size: 14px;
-    color: var(--ink-dim);
-    margin-bottom: 14px;
-  }
-  .core .co a {
+  .arr {
     color: var(--accent-ink);
-    font-weight: 500;
-    border-bottom: 1px solid var(--line-2);
-    transition: border-color .2s;
-  }
-  .core .co a:hover { border-color: var(--accent); }
-  .core p {
-    font-family: var(--sans);
-    font-size: 14.5px;
-    color: var(--ink-dim);
-    margin: 0;
-    line-height: 1.6;
-    max-width: 64ch;
+    justify-self: end;
+    transition: transform .18s, color .18s;
   }
 
   @media (max-width: 860px) {
-    grid-template-columns: 1fr;
-    gap: 12px;
-    padding: 26px 20px;
+    grid-template-columns: 1fr auto;
+    gap: 4px 12px;
+    padding: 18px 20px;
+    .when { grid-column: 1 / -1; }
+    .arr { display: none; }
   }
 `;
 
@@ -74,7 +67,6 @@ const experiences = [
     url: "https://www.base.org/",
     role: "SWE, Smart Contract Engineer",
     date: "2026",
-    desc: "Joining full-time to keep building smart contracts on Base — continuing the work I started last summer.",
     now: true,
   },
   {
@@ -82,49 +74,42 @@ const experiences = [
     url: "https://college.xyz/",
     role: "Technical Lead",
     date: "2025 – 2026",
-    desc: "Led everything technical — kept the platform running and shipped new features for students entering web3.",
   },
   {
     company: "Base",
     url: "https://www.base.org/",
     role: "Software Engineer Intern · Protocol",
     date: "2025 · SUMMER",
-    desc: "I built a smart contract verification tool the Base Foundation uses to validate contracts before they ship, and worked on the early Base-side pieces of the Base ↔ Solana bridge — including the ISM verification flow.",
   },
   {
     company: "Infinifi",
     url: "https://infinifi.xyz/",
     role: "Blockchain Developer Intern",
     date: "2025 · SPRING",
-    desc: "I designed an internal yield calculator the BD team uses daily to optimize user deposits and lock duration, and helped design + ship the protocol's smart contracts from scratch — through Spearbit, Cantina, and Certora audit rounds.",
   },
   {
     company: "Cambrian Network",
     url: "https://www.cambrian.org/",
     role: "Blockchain Developer Intern",
     date: "2024 · FALL",
-    desc: "I built a working demo of Cambrian's new data indexor — feeding volatility data into a Uniswap V4 hook for a dynamic-fee AMM.",
   },
   {
     company: "Semiotic Labs",
     url: "https://semiotic.ai/",
     role: "Blockchain Developer Intern",
     date: "2024 · FALL",
-    desc: "I designed and implemented Optimistically Verifiable Commitments (OVC) in Solidity for The Graph — enabling automated dispute resolution through on-chain refereed and bisection games.",
   },
   {
     company: "Revest Finance",
     url: "https://revestlabs.com/",
     role: "Blockchain Developer Intern",
     date: "2024 · SUMMER",
-    desc: "I shipped a liquid wrapper on Frax Finance's veFXS and veFPIS (Financial NFTs on Fraxtal) so users can borrow, lend, or exit early on their locked positions — and built DeFi treasury-bill integrations that brought ~$2M in TVL.",
   },
   {
     company: "Revest Finance",
     url: "https://revestlabs.com/",
     role: "Blockchain Developer Intern",
     date: "2023 · SUMMER",
-    desc: "My first crypto internship — I learned smart contracts here. Designed a new staking system based on Curve's Vested Escrow that factors in user loyalty (not just lock time), and architected a full on-chain metadata manager for Financial NFTs.",
   },
 ];
 
@@ -133,20 +118,13 @@ const ExperienceSection = () => (
     <SectionTitle idx="§02 / EXPERIENCE" />
     <div>
       {experiences.map((exp, i) => (
-        <Job key={i}>
-          <div className="when">
-            {exp.date}
-            {exp.now && <span className="now">NOW</span>}
-          </div>
+        <Job key={i} href={exp.url} target="_blank" rel="noopener noreferrer">
+          <div className="when">{exp.date}</div>
           <div className="core">
-            <h3>{exp.role}</h3>
-            <div className="co">
-              <a href={exp.url} target="_blank" rel="noopener noreferrer">
-                {exp.company}
-              </a>
-            </div>
-            <p>{exp.desc}</p>
+            <h3>{exp.company}{exp.now && <span className="now">NOW</span>}</h3>
+            <div className="role">{exp.role}</div>
           </div>
+          <span className="arr" aria-hidden="true">→</span>
         </Job>
       ))}
     </div>
