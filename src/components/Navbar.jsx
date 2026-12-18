@@ -7,15 +7,14 @@ const NavWrap = styled.nav`
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  border-bottom: 1px solid var(--line);
-  padding: 18px 32px;
+  padding: 18px 64px;
   font-size: 12px;
   position: sticky;
   top: 0;
   z-index: 19;
-  background: rgba(10, 10, 10, 0.88);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  background: rgba(248, 251, 255, 0.6);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 
   @media (max-width: 860px) {
     grid-template-columns: 1fr auto;
@@ -37,14 +36,17 @@ const Brand = styled(Link)`
 
 const Links = styled.div`
   display: flex;
-  gap: 24px;
+  gap: 6px;
   justify-self: center;
 
   a {
-    color: var(--ink-dim);
-    transition: color .15s;
+    color: var(--accent-ink);
+    padding: 10px 16px;
+    border-radius: 14px;
+    transition: background .15s, color .15s;
   }
-  a:hover, a.active { color: var(--ink); }
+  a:hover { background: var(--bg-1); }
+  a.active { background: rgba(255, 255, 255, .85); color: var(--ink); }
 
   @media (max-width: 860px) { display: none; }
 `;
@@ -60,7 +62,7 @@ const Meta = styled.div`
   .dot {
     width: 6px;
     height: 6px;
-    background: var(--ink);
+    background: var(--accent);
     border-radius: 50%;
     animation: pulse 1.8s infinite;
   }
