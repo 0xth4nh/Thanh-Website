@@ -2,8 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import styled from "styled-components";
 
 const Hero = styled.section`
-  padding: 120px 32px 100px;
-  border-bottom: 1px solid var(--line);
+  padding: 120px 64px 100px;
 
   @media (max-width: 860px) {
     padding: 72px 20px 64px;
@@ -12,7 +11,7 @@ const Hero = styled.section`
 
 const Eyebrow = styled.div`
   font-size: 11px;
-  color: var(--ink-dim);
+  color: var(--accent-ink);
   letter-spacing: .22em;
   text-transform: uppercase;
   display: flex;
@@ -23,7 +22,7 @@ const Eyebrow = styled.div`
   .live {
     width: 6px;
     height: 6px;
-    background: var(--ink);
+    background: var(--accent);
     border-radius: 50%;
     animation: pulse 1.8s infinite;
   }
@@ -31,8 +30,8 @@ const Eyebrow = styled.div`
 
 const Headline = styled.h1`
   font-family: var(--sans);
-  font-weight: 400;
-  font-size: clamp(44px, 6.4vw, 84px);
+  font-weight: 700;
+  font-size: clamp(48px, 8vw, 112px);
   line-height: 1.02;
   letter-spacing: -.035em;
   margin: 0 0 32px;
@@ -42,9 +41,9 @@ const Headline = styled.h1`
   .cursor {
     display: inline-block;
     width: .46em;
-    height: .86em;
-    background: var(--ink);
-    vertical-align: -.04em;
+    height: .1em;
+    background: var(--accent);
+    vertical-align: .02em;
     margin-left: .08em;
     animation: blink 1.1s steps(1) infinite;
   }
@@ -52,19 +51,19 @@ const Headline = styled.h1`
 
 const Sub = styled.p`
   font-family: var(--sans);
-  font-size: 17px;
+  font-size: 20px;
   color: var(--ink-dim);
   max-width: 54ch;
   line-height: 1.6;
   margin: 0;
 
-  b { color: var(--ink); font-weight: 500; }
-  a {
-    color: var(--ink);
+  b { color: var(--ink); font-weight: 600; }
+  a, a b {
+    color: var(--accent-ink);
     border-bottom: 1px solid var(--line-2);
     transition: border-color .2s;
   }
-  a:hover { border-color: var(--ink); }
+  a:hover { border-color: var(--accent); }
 `;
 
 const PHRASES = [

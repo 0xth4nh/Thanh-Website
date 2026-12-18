@@ -2,13 +2,13 @@ import React from "react";
 import styled from "styled-components";
 
 const Foot = styled.footer`
-  padding: 48px 32px 40px;
+  position: relative;
+  padding: 48px 64px 56px;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 32px;
   font-size: 12px;
   color: var(--ink-dim);
-  border-top: 1px solid var(--line);
 
   .col b {
     display: block;
@@ -21,11 +21,18 @@ const Foot = styled.footer`
   }
   .col a {
     display: block;
-    color: var(--ink);
+    color: var(--accent-ink);
     margin-bottom: 6px;
     transition: color .15s;
   }
-  .col a:hover { color: var(--ink-dim); }
+  .col a:first-of-type {
+    font-family: var(--sans);
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    margin-bottom: 14px;
+  }
+  .col a:hover { color: var(--accent); }
 
   .last {
     justify-self: end;
@@ -42,7 +49,8 @@ const Foot = styled.footer`
 
   @media (max-width: 860px) {
     grid-template-columns: 1fr;
-    padding: 40px 20px;
+    padding: 40px 24px;
+    .col a:first-of-type { font-size: 26px; }
     .last { justify-self: flex-start; text-align: left; }
   }
 `;

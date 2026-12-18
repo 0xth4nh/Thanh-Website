@@ -2,15 +2,19 @@ import { createGlobalStyle } from "styled-components";
 
 const GlobalStyle = createGlobalStyle`
   :root {
-    --bg: #0a0a0a;
-    --bg-1: #0e0e0e;
-    --line: #1e1e1e;
-    --line-2: #262626;
-    --ink: #ececea;
-    --ink-dim: #8a8a87;
-    --ink-dimmer: #555552;
+    --bg: #f8fbff;
+    --bg-1: rgba(37, 99, 235, .05);
+    --panel: rgba(255, 255, 255, .72);
+    --panel-edge: rgba(255, 255, 255, .95);
+    --line: #dce6f5;
+    --line-2: #c3d3ec;
+    --ink: #0f172a;
+    --ink-dim: #475569;
+    --ink-dimmer: #5b6b82;
+    --accent: #2563eb;
+    --accent-ink: #1d4ed8;
     --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
-    --sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+    --sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -26,7 +30,7 @@ const GlobalStyle = createGlobalStyle`
 
   a { text-decoration: none; color: inherit; }
 
-  ::selection { background: #ececea; color: #0a0a0a; }
+  ::selection { background: var(--accent); color: #fff; }
 
   #root {
     max-width: 100%;

@@ -25,8 +25,9 @@ const Job = styled.article`
     margin-left: 6px;
     padding: 1px 6px;
     font-size: 9.5px;
-    background: var(--ink);
-    color: var(--bg);
+    border-radius: 6px;
+    background: var(--accent);
+    color: #fff;
     letter-spacing: .1em;
   }
 
@@ -45,12 +46,12 @@ const Job = styled.article`
     margin-bottom: 14px;
   }
   .core .co a {
-    color: var(--ink);
+    color: var(--accent-ink);
     font-weight: 500;
     border-bottom: 1px solid var(--line-2);
     transition: border-color .2s;
   }
-  .core .co a:hover { border-color: var(--ink); }
+  .core .co a:hover { border-color: var(--accent); }
   .core p {
     font-family: var(--sans);
     font-size: 14.5px;

@@ -2,12 +2,25 @@ import React from "react";
 import styled from "styled-components";
 
 export const Block = styled.section`
-  border-bottom: 1px solid var(--line);
+  position: relative;
+  margin: 0 32px 28px;
+  background: var(--panel);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--panel-edge);
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(37, 99, 235, .06);
+
+  @media (max-width: 860px) {
+    margin: 0 12px 20px;
+    border-radius: 22px;
+  }
 `;
 
 const SecHead = styled.div`
   display: grid;
-  grid-template-columns: 140px 1fr auto;
+  grid-template-columns: 200px 1fr auto;
   gap: 24px;
   align-items: center;
   padding: 18px 32px;
@@ -26,7 +39,8 @@ const SecHead = styled.div`
   }
   .idx .sq {
     width: 7px; height: 7px;
-    background: var(--ink);
+    border-radius: 50%;
+    background: var(--accent);
   }
   .name {
     font-family: var(--sans);
@@ -36,11 +50,13 @@ const SecHead = styled.div`
     color: var(--ink);
   }
   .meta { color: var(--ink-dim); }
+  .idx { white-space: nowrap; }
 
   @media (max-width: 860px) {
     grid-template-columns: 1fr;
     padding: 14px 20px;
     gap: 6px;
+    .name:empty, .meta { display: none; }
   }
 `;
 
