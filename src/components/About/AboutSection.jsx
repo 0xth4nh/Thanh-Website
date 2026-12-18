@@ -44,10 +44,9 @@ const Meta = styled.div`
     align-items: baseline;
   }
   .row .k {
-    font-size: 10.5px;
-    color: var(--ink-dimmer);
-    letter-spacing: .14em;
-    text-transform: uppercase;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-dim);
   }
   .row .v {
     font-family: var(--sans);
@@ -76,10 +75,10 @@ const AboutSection = () => (
         </p>
       </Copy>
       <Meta>
-        <div className="row"><div className="k">ROLE</div><div className="v">Software Engineer</div></div>
-        <div className="row"><div className="k">COMPANY</div><div className="v">Coinbase · Base</div></div>
-        <div className="row"><div className="k">EDUCATION</div><div className="v">Georgia Institute of Technology</div></div>
-        <div className="row"><div className="k">FOCUS</div><div className="v">Distributed systems · Decentralization · DeFi</div></div>
+        <div className="row"><div className="k">Role</div><div className="v">Software Engineer</div></div>
+        <div className="row"><div className="k">Company</div><div className="v">Coinbase · Base</div></div>
+        <div className="row"><div className="k">Education</div><div className="v">Georgia Institute of Technology</div></div>
+        <div className="row"><div className="k">Focus</div><div className="v">Distributed systems · Decentralization · DeFi</div></div>
       </Meta>
     </Body>
   </Block>

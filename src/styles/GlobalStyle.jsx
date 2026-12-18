@@ -22,8 +22,8 @@ const GlobalStyle = createGlobalStyle`
   html, body {
     background: var(--bg);
     color: var(--ink);
-    font-family: var(--mono);
-    font-size: 13px;
+    font-family: var(--sans);
+    font-size: 14px;
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
   }

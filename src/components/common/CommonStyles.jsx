@@ -19,54 +19,49 @@ export const Block = styled.section`
 `;
 
 const SecHead = styled.div`
-  display: grid;
-  grid-template-columns: 200px 1fr auto;
-  gap: 24px;
-  align-items: center;
-  padding: 18px 32px;
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 26px 32px 22px;
   border-bottom: 1px solid var(--line);
-  font-size: 11px;
-  color: var(--ink-dim);
-  letter-spacing: .14em;
-  text-transform: uppercase;
 
-  .idx {
-    color: var(--ink);
-    font-weight: 500;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .idx .sq {
-    width: 7px; height: 7px;
-    border-radius: 50%;
-    background: var(--accent);
-  }
-  .name {
-    font-family: var(--sans);
+  .num {
     font-size: 13px;
-    letter-spacing: .02em;
-    text-transform: none;
+    font-weight: 600;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  h2 {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -.02em;
     color: var(--ink);
   }
-  .meta { color: var(--ink-dim); }
-  .idx { white-space: nowrap; }
+  .meta {
+    margin-left: auto;
+    font-size: 13px;
+    color: var(--ink-dim);
+  }
 
   @media (max-width: 860px) {
-    grid-template-columns: 1fr;
-    padding: 14px 20px;
-    gap: 6px;
-    .name:empty, .meta { display: none; }
+    padding: 20px 20px 16px;
+    h2 { font-size: 21px; }
   }
 `;
 
-export const SectionTitle = ({ idx, name, meta = "—" }) => (
-  <SecHead>
-    <div className="idx"><span className="sq" />{idx}</div>
-    <div className="name">{name}</div>
-    <div className="meta">{meta}</div>
-  </SecHead>
-);
+// Accepts the old "§01 / ABOUT" form and renders "01  About".
+export const SectionTitle = ({ idx, meta }) => {
+  const [rawNum, rawName = ""] = idx.split("/").map((x) => x.trim());
+  const num = rawNum.replace("§", "");
+  const name = rawName.charAt(0) + rawName.slice(1).toLowerCase();
+  return (
+    <SecHead>
+      <span className="num">{num}</span>
+      <h2>{name}</h2>
+      {meta && <span className="meta">{meta.charAt(0) + meta.slice(1).toLowerCase()}</span>}
+    </SecHead>
+  );
+};
 
 export const StyledLink = styled.a`
   color: var(--ink);

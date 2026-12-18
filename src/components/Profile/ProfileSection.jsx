@@ -10,9 +10,10 @@ const Hero = styled.section`
 `;
 
 const Eyebrow = styled.div`
-  font-size: 11px;
+  font-size: 12.5px;
+  font-weight: 600;
   color: var(--accent-ink);
-  letter-spacing: .22em;
+  letter-spacing: .12em;
   text-transform: uppercase;
   display: flex;
   align-items: center;
