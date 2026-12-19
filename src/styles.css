@@ -91,17 +91,19 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   line-height: .9;
   font-weight: 800;
   letter-spacing: -.045em;
+  /* Room for two lines so typing never shifts the layout. */
+  min-height: 1.8em;
+  white-space: pre-line;
 }
-.address {
-  display: flex;
-  justify-content: space-between;
-  padding: 12px 14px;
-  background: var(--ink);
-  color: var(--bg);
-  font-family: var(--mono);
-  font-size: 13px;
+.cursor {
+  display: inline-block;
+  width: .42em;
+  height: .08em;
+  margin-left: .06em;
+  background: var(--accent);
+  animation: blink 1.05s steps(1) infinite;
 }
-.verified { color: #2246d6; }
+@keyframes blink { 50% { opacity: 0; } }
 .tagline { font-size: 19px; line-height: 1.5; max-width: 26ch; color: var(--ink); }
 .facts { border-top: 1px solid var(--ink); font-size: 14px; }
 .fact {
@@ -222,7 +224,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @keyframes scan { from { transform: translateX(-100%); } to { transform: translateX(340%); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .pulse, .scan { animation: none; }
+  .pulse, .scan, .cursor { animation: none; }
   .tx { transition: none; }
 }
 
