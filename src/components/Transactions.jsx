@@ -11,16 +11,19 @@ const reducedMotion = () =>
 // Once the table is on screen, replay the history oldest → newest: each role
 // lands as "pending" and confirms half a second later as the next one lands.
 // The current role (first in the list) stays pending.
-function useReplay(ref) {
-  const [started, setStarted] = useState(() => reducedMotion());
+// sequenced: the page drives the start (desktop load sequence).
+// Otherwise the replay starts once the table scrolls into view (phones).
+function useReplay(ref, { sequenced, start, onDone }) {
+  const [inView, setInView] = useState(() => reducedMotion());
   const [step, setStep] = useState(() => (reducedMotion() ? LAST : 0));
+  const started = sequenced ? start : inView;
 
   useEffect(() => {
-    if (started || !ref.current) return;
+    if (sequenced || inView || !ref.current) return;
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setStarted(true);
+          setInView(true);
           io.disconnect();
         }
       },
@@ -28,20 +31,47 @@ function useReplay(ref) {
     );
     io.observe(ref.current);
     return () => io.disconnect();
-  }, [started, ref]);
+  }, [sequenced, inView, ref]);
 
   useEffect(() => {
-    if (!started || step >= LAST) return;
+    if (!started) return;
+    if (step >= LAST) {
+      const t = setTimeout(() => onDone?.(), STEP_MS);
+      return () => clearTimeout(t);
+    }
     const t = setTimeout(() => setStep((s) => s + 1), STEP_MS);
     return () => clearTimeout(t);
-  }, [started, step]);
+  }, [started, step, onDone]);
 
   return started ? step : -1;
 }
 
-export default function Transactions() {
+// Tiny isometric cubes stacking up: the "pending" block being built.
+// 2x2 base, then one on top, listed back-to-front so they overlap correctly.
+const CUBES = [[0, 0, 0], [1, 0, 0], [0, 1, 0], [1, 1, 0], [1, 1, 1]].map(([ix, iy, iz]) => [
+  7 + (ix - iy) * 4,
+  6 + (ix + iy) * 2.3 - iz * 4.4,
+]);
+
+function Building() {
+  return (
+    <svg className="building" viewBox="0 0 22 22" width="16" height="16" aria-hidden="true">
+      {CUBES.map(([x, y], i) => (
+        <g key={i} transform={`translate(${x} ${y})`}>
+          <g className="cube" style={{ animationDelay: `${i * 0.22}s` }}>
+            <polygon points="4,0 8,2.3 4,4.6 0,2.3" className="cube-top" />
+            <polygon points="0,2.3 4,4.6 4,9 0,6.7" className="cube-left" />
+            <polygon points="8,2.3 4,4.6 4,9 8,6.7" className="cube-right" />
+          </g>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+export default function Transactions({ sequenced = false, start = true, onDone }) {
   const listRef = useRef(null);
-  const step = useReplay(listRef);
+  const step = useReplay(listRef, { sequenced, start, onDone });
 
   return (
     <section id="txs" className="txs" aria-labelledby="txs-title">
@@ -76,7 +106,7 @@ export default function Transactions() {
                 </span>
                 <span className="role">{tx.role}</span>
                 <span className={`status mono is-${status}`}>
-                  <span className={`dot ${pending ? "pulse" : ""}`} aria-hidden="true" />
+                  {pending ? <Building /> : <span className="check" aria-hidden="true">✓</span>}
                   {status}
                 </span>
                 {current && shown && <span className="scan" aria-hidden="true" />}

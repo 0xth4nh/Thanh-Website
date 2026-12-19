@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { profile } from "../data";
-import DotField from "./DotField";
+import GridField from "./GridField";
 
 const TYPE_MS = 70;
 const DELETE_MS = 35;
@@ -8,11 +8,11 @@ const HOLD_MS = 2400;
 
 // Types each alias, holds it, deletes it, moves to the next.
 // With reduced motion it just shows the full name.
-function useTypedName(words) {
+function useTypedName(words, active) {
   const [state, setState] = useState({ i: 0, n: words[0].length, dir: 0 });
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!active || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const word = words[state.i];
     let next, delay;
     if (state.dir === 0) {
@@ -27,17 +27,17 @@ function useTypedName(words) {
     }
     const t = setTimeout(() => setState(next), delay);
     return () => clearTimeout(t);
-  }, [state, words]);
+  }, [state, words, active]);
 
   return words[state.i].slice(0, state.n);
 }
 
-export default function Profile() {
-  const typed = useTypedName(profile.aliases);
+export default function Profile({ active = true }) {
+  const typed = useTypedName(profile.aliases, active);
 
   return (
     <section className="profile" aria-labelledby="name">
-      <DotField />
+      <GridField />
       <div className="label">ADDRESS</div>
       <h1 id="name" className="name" aria-label={profile.name}>
         <span className="name-text" aria-hidden="true">
