@@ -109,10 +109,6 @@ export default function Transactions({ sequenced = false, start = true, onDone }
                   {pending ? <Building /> : <span className="check" aria-hidden="true">✓</span>}
                   {status}
                 </span>
-                {current && shown && <span className="scan" aria-hidden="true" />}
-                {!pending && shown && (
-                  <span className="lane" aria-hidden="true" style={{ "--d": `${((i * 2.3) % 9).toFixed(1)}s` }} />
-                )}
               </a>
             </li>
           );
