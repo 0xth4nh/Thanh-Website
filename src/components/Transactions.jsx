@@ -46,7 +46,14 @@ export default function Transactions() {
               <a href={tx.url} target="_blank" rel="noopener noreferrer" tabIndex={shown ? 0 : -1}>
                 <span className="mono dim hash">{tx.hash}</span>
                 <span className="mono date">{tx.date}</span>
-                <span className="company">{tx.company}</span>
+                <span className="company">
+                  {tx.logo ? (
+                    <img className="logo" src={tx.logo} alt="" width="22" height="22" loading="lazy" />
+                  ) : (
+                    <span className="logo logo-fallback" aria-hidden="true">{tx.company[0]}</span>
+                  )}
+                  <span className="company-name">{tx.company}</span>
+                </span>
                 <span className="role">{tx.role}</span>
                 <span className={`status mono ${pending ? "is-pending" : "is-ok"}`}>
                   {pending && <span className="dot pulse" aria-hidden="true" />}
