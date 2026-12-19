@@ -1,24 +1,17 @@
-// src/App.jsx
-import React from "react";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import GlobalStyle from "./styles/GlobalStyle";
-import HomePage from "./pages/HomePage";
-import BlogPage from "./pages/BlogPage";
-import BlogPostPage from "./pages/BlogPostPage";
-import { WRITING_ENABLED } from "./data/blogData";
+import Header from "./components/Header";
+import Profile from "./components/Profile";
+import Transactions from "./components/Transactions";
+import Footer from "./components/Footer";
 
-function App() {
+export default function App() {
   return (
-    <BrowserRouter>
-      <GlobalStyle />
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        {WRITING_ENABLED && <Route path="/blog" element={<BlogPage />} />}
-        {WRITING_ENABLED && <Route path="/blog/:id" element={<BlogPostPage />} />}
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-    </BrowserRouter>
+    <div id="top" className="page">
+      <Header />
+      <main className="main">
+        <Profile />
+        <Transactions />
+      </main>
+      <Footer />
+    </div>
   );
 }
-
-export default App;
