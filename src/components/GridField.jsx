@@ -6,7 +6,7 @@ const INTRO_MS = 2600;
 
 // Fine grid behind the profile column.
 // - On load, tiles build up in a diagonal sweep from the bottom-left.
-// - Desktop: tiles under the cursor light up green and fade, with a softer
+// - Desktop: tiles under the cursor light up grey and fade, with a softer
 //   glow on their neighbours.
 // Touch screens get the still grid; reduced motion gets no animation.
 export default function GridField() {
