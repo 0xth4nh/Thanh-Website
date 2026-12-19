@@ -41,10 +41,6 @@ export default function Profile() {
         <span aria-hidden="true">{typed.replace(" ", "\n")}</span>
         <span className="cursor" aria-hidden="true" />
       </h1>
-      <div className="address">
-        <span>{profile.handle}</span>
-        <span className="verified">● verified</span>
-      </div>
       <p className="tagline">{profile.tagline}</p>
       <dl className="facts">
         {profile.facts.map(([k, v]) => (

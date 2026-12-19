@@ -4,7 +4,6 @@ export const profile = {
   name: "Thanh Trinh",
   // The headline types and deletes through these, in order.
   aliases: ["Thanh Trinh", "Thanh", "0xthanh"],
-  handle: "0xthanh",
   tagline: "Just another onchain dev trying to make chains scalable and secure.",
   facts: [
     ["role", "Software Engineer"],

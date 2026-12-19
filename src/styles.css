@@ -104,16 +104,6 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   animation: blink 1.05s steps(1) infinite;
 }
 @keyframes blink { 50% { opacity: 0; } }
-.address {
-  display: flex;
-  justify-content: space-between;
-  padding: 12px 14px;
-  background: var(--ink);
-  color: var(--bg);
-  font-family: var(--mono);
-  font-size: 13px;
-}
-.verified { color: #2246d6; }
 .tagline { font-size: 19px; line-height: 1.5; max-width: 26ch; color: var(--ink); }
 .facts { border-top: 1px solid var(--ink); font-size: 14px; }
 .fact {
