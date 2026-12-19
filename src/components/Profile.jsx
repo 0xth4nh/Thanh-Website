@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { profile } from "../data";
+import DotField from "./DotField";
 
 const TYPE_MS = 70;
 const DELETE_MS = 35;
@@ -36,10 +37,13 @@ export default function Profile() {
 
   return (
     <section className="profile" aria-labelledby="name">
+      <DotField />
       <div className="label">ADDRESS</div>
       <h1 id="name" className="name" aria-label={profile.name}>
-        <span aria-hidden="true">{typed.replace(" ", "\n")}</span>
-        <span className="cursor" aria-hidden="true" />
+        <span className="name-text" aria-hidden="true">
+          {typed.replace(" ", "\n")}
+          <span className="cursor" />
+        </span>
       </h1>
       <p className="tagline">{profile.tagline}</p>
       <dl className="facts">

@@ -27,9 +27,9 @@ export default function Prices() {
     };
   }, []);
 
-  if (!data) return null;
-  const items = SYMBOLS.filter((s) => data[s] && typeof data[s].price === "number");
-  if (!items.length) return null;
+  const items = data ? SYMBOLS.filter((s) => data[s] && typeof data[s].price === "number") : [];
+  // Keep the slot (and the header height) while loading or if the feed is down.
+  if (!items.length) return <span className="prices" aria-hidden="true" />;
 
   return (
     <ul className="prices" aria-label="Prices">
