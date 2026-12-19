@@ -22,7 +22,7 @@ export const email = "me@thanh.sh";
 
 // Newest first. The first entry is the current role and stays "pending".
 export const experience = [
-  { hash: "0x8f…a1", date: "2026", company: "Base", role: "SWE, Smart Contract Engineer", url: "https://www.base.org/" },
+  { hash: "0x8f…a1", date: "2026", company: "Base", role: "Software Engineer III", url: "https://www.base.org/" },
   { hash: "0x3c…7e", date: "2025 – 2026", company: "College.xyz", role: "Technical Lead", url: "https://college.xyz/" },
   { hash: "0xb2…09", date: "2025 · Summer", company: "Base", role: "SWE Intern · Protocol", url: "https://www.base.org/" },
   { hash: "0x51…d4", date: "2025 · Spring", company: "Infinifi", role: "Blockchain Dev Intern", url: "https://infinifi.xyz/" },
