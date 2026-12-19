@@ -24,7 +24,7 @@ export const email = "me@thanh.sh";
 // logo: file in public/logos/ (no logo -> a letter tile).
 export const experience = [
   { hash: "0x8f…a1", date: "2026", company: "Base", logo: "/logos/base_logo.png", role: "Software Engineer III", url: "https://www.base.org/" },
-  { hash: "0x3c…7e", date: "2025 – 2026", company: "College.xyz", role: "Technical Lead", url: "https://college.xyz/" },
+  { hash: "0x3c…7e", date: "2025 – 2026", company: "College.xyz", logo: "/logos/collegexyz_logo.png", role: "Technical Lead", url: "https://college.xyz/" },
   { hash: "0xb2…09", date: "2025 · Summer", company: "Base", logo: "/logos/base_logo.png", role: "SWE Intern · Protocol", url: "https://www.base.org/" },
   { hash: "0x51…d4", date: "2025 · Spring", company: "Infinifi", logo: "/logos/infinifi_logo.png", role: "Blockchain Dev Intern", url: "https://infinifi.xyz/" },
   { hash: "0x9a…3f", date: "2024 · Fall", company: "Cambrian Network", logo: "/logos/cambrian_logo.jpg", role: "Blockchain Dev Intern", url: "https://www.cambrian.org/" },
